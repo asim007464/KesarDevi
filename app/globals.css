@@ -1,26 +1,19 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand-forest: #2e443c;
+  --color-brand-sand: #e5d9cd;
+  --color-brand-mist: #f1eeed; /* We will use this as the global background */
+  --color-brand-white: #ffffff;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* CHANGE: Using mist instead of white for a professional look */
+  background-color: var(--color-brand-mist);
+  color: var(--color-brand-forest);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
