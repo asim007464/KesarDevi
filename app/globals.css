@@ -1,19 +1,61 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-forest: #2e443c;
-  --color-brand-sand: #e5d9cd;
-  --color-brand-mist: #f1eeed; /* We will use this as the global background */
-  --color-brand-white: #ffffff;
+  /* ── DESIGN TOKENS (Section 1) ── */
+  --color-brand-cream: #ffffcc;
+  --color-brand-teal: #116e67;
+  --color-footer-bg: #f9f9c2;
 
-  --font-serif: "Cormorant Garamond", serif;
+  /* Fonts: Playfair Display (serif headlines), Inter (sans body/UI) */
+  --font-serif: "Playfair Display", serif;
   --font-sans: "Inter", sans-serif;
 }
 
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  /* CHANGE: Using mist instead of white for a professional look */
-  background-color: var(--color-brand-mist);
-  color: var(--color-brand-forest);
-  font-family: var(--font-sans);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-teal);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Headings: Playfair Display, weight 400 (never bold) */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* No horizontal scroll at any breakpoint */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(17, 110, 103, 0.35);
+  outline-offset: 2px;
+}
+
+/* Semantic heading order helper (one H1 per page) */
+img {
+  max-width: 100%;
+  height: auto;
 }

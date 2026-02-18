@@ -1,41 +1,62 @@
 import Link from "next/link";
-import { Instagram, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-white text-brand-forest border-t border-brand-forest/5 py-24 px-8">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-16">
-        <div className="space-y-6">
-          <h4 className="font-serif text-3xl tracking-tighter uppercase font-medium">
-            Kasar Devi
-          </h4>
-          <p className="text-sm leading-relaxed opacity-60 max-w-xs font-light">
-            Handcrafted in silence. Filtered by gravity. Sourced from the heart
-            of Kashmir.
-          </p>
+    <footer className="bg-footer-bg pt-[80px] md:pt-[120px] pb-[48px] md:pb-[80px]">
+      <div className="max-w-[1100px] mx-auto px-[20px] md:px-[80px] text-center">
+        {/* ── 1. Brand Statement (Serif, centered) ── */}
+        <p className="font-serif text-[18px] md:text-[24px] leading-[1.4] text-brand-teal mb-[48px] md:mb-[64px]">
+          In quiet devotion to purity and patience.
+        </p>
+
+        {/* ── 2. Navigation Links (Stacked vertically, centered) ── */}
+        <nav className="flex flex-col items-center gap-[16px] md:gap-[20px] mb-[40px] md:mb-[48px]">
+          {[
+            { href: "/method", label: "The Method" },
+            { href: "/oil", label: "The Oil" },
+            { href: "/journal", label: "Journal" },
+            { href: "/contact", label: "Contact" },
+          ].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-sans text-[14px] md:text-[15px] text-brand-teal opacity-70 hover:opacity-100 transition-opacity duration-200"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* ── 3. Contact Info ── */}
+        <div className="flex flex-col items-center gap-[8px] mb-[64px] md:mb-[80px]">
+          <a
+            href="mailto:pure@kasardevi.in"
+            className="font-sans text-[13px] md:text-[14px] text-brand-teal opacity-55 hover:opacity-80 transition-opacity"
+          >
+            pure@kasardevi.in
+          </a>
+          <a
+            href="https://wa.me/919425930700"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[13px] md:text-[14px] text-brand-teal opacity-55 hover:opacity-80 transition-opacity"
+          >
+            Chat on WhatsApp →
+          </a>
+          <a
+            href="https://instagram.com/kasardevi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[13px] md:text-[14px] text-brand-teal opacity-55 hover:opacity-80 transition-opacity"
+          >
+            Instagram →
+          </a>
         </div>
 
-        <div className="flex flex-col gap-4 text-[10px] uppercase tracking-[0.3em] font-bold opacity-70">
-          <Link href="/shipping" className="hover:opacity-40">
-            Shipping & Returns
-          </Link>
-          <Link href="/privacy" className="hover:opacity-40">
-            Privacy Policy
-          </Link>
-          <Link href="/contact" className="hover:opacity-40">
-            Contact Us
-          </Link>
-        </div>
-
-        <div className="md:text-right flex flex-col md:items-end justify-between">
-          <div className="flex gap-6 opacity-40">
-            <Instagram size={20} strokeWidth={1.2} />
-            <Mail size={20} strokeWidth={1.2} />
-          </div>
-          <p className="text-[9px] uppercase tracking-[0.5em] opacity-30 mt-8">
-            © 2026 Kasar Devi Handcrafted
-          </p>
-        </div>
+        {/* ── 4. Legal Line ── */}
+        <p className="font-sans text-[12px] md:text-[13px] text-brand-teal opacity-40 tracking-[0.04em]">
+          &copy; 2026 Kasar Devi. All rights reserved.
+        </p>
       </div>
     </footer>
   );

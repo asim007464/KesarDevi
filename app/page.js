@@ -1,119 +1,192 @@
 "use client";
 import { motion } from "framer-motion";
-import { Droplets, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main>
-      {/* 1. HERO - GREEN BACKGROUND WITH MOUNTAIN IMAGE */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden px-6 bg-brand-forest">
-        {/* Mountain Image Layer */}
-        <motion.div
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.3 }} // Blended with the green
-          transition={{ duration: 3, ease: "easeOut" }}
-          className="absolute inset-0 z-0"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000"
-            alt="Himalayan Mist"
-            className="w-full h-full object-cover grayscale brightness-50"
-          />
-        </motion.div>
-
-        {/* Text Content - Switched to White for contrast on Green */}
-        <div className="relative z-10 text-center text-brand-white">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
+    <div className="bg-brand-cream text-brand-teal">
+      {/* ═══ 1. HERO SECTION ═══
+          100vh · centered horizontally
+          Desktop: vertically centered · Mobile: ~40% from top
+          Text block: max-w 680px, left-aligned
+          CTA: auto desktop, 80% centered mobile */}
+      <section className="h-screen relative">
+        <div className="absolute inset-0 flex justify-center items-start md:items-center pt-[40vh] md:pt-0">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-brand-white/60 uppercase tracking-[0.6em] text-[10px] font-bold mb-8 block"
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="max-w-[1200px] w-full px-[20px] md:px-[80px]"
           >
-            Sourced in Kashmir • Handcrafted with Intent
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.5, delay: 0.2 }}
-            className="text-7xl md:text-[11rem] font-serif leading-[0.85] tracking-tighter"
-          >
-            The Temple <br /> Within
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="mt-10 italic font-serif text-xl md:text-2xl opacity-70"
-          >
-            "A ritual for the skin, a devotion for the soul."
-          </motion.p>
-        </div>
-      </section>
-
-      {/* 2. STORY - WHITE SECTION */}
-      <section className="py-40 bg-brand-white text-brand-forest px-8">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-24 items-center">
-          <div className="aspect-[4/5] bg-brand-forest/5 relative overflow-hidden shadow-2xl border border-brand-forest/10">
-            <img
-              src="https://images.pexels.com/photos/11984292/pexels-photo-11984292.jpeg"
-              className="w-full h-full object-cover opacity-90 transition-transform duration-1000 hover:scale-105"
-              alt="Raw Almonds"
-            />
-          </div>
-          <div className="space-y-10">
-            <h2 className="text-5xl md:text-7xl font-serif leading-tight">
-              Filtered by <br />{" "}
-              <span className="italic font-light opacity-60">Gravity.</span>
-            </h2>
-            <p className="text-xl font-light leading-relaxed opacity-70 max-w-md">
-              Our process is slow. We source directly from independent Kashmiri
-              orchards, cold-press at home, and filter through muslin cloth.
-              Nothing added. Nothing removed.
-            </p>
-            <button className="flex items-center gap-4 text-[11px] uppercase tracking-[0.4em] font-bold border-b border-brand-forest/30 pb-2 hover:border-brand-forest transition-all">
-              Our Journey <ArrowRight size={14} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. VALUES - GREEN SECTION AGAIN */}
-      <section className="py-40 bg-brand-forest text-brand-white px-8">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-20 text-center font-serif">
-          <div className="space-y-6">
-            <div className="flex justify-center opacity-40">
-              <Droplets size={40} strokeWidth={1} />
-            </div>
-            <h4 className="text-3xl uppercase tracking-tighter">
-              Cold-Pressed
-            </h4>
-            <p className="text-sm opacity-60 leading-relaxed font-light italic">
-              Maintaining the sacred vitality of the nut.
-            </p>
-          </div>
-          <div className="space-y-6">
-            <div className="flex justify-center opacity-40">
-              <div className="w-16 h-[1px] bg-brand-white my-6"></div>
-            </div>
-            <h4 className="text-3xl uppercase tracking-tighter">Small Batch</h4>
-            <p className="text-sm opacity-60 leading-relaxed font-light italic">
-              Handcrafted with intent, never outsourced.
-            </p>
-          </div>
-          <div className="space-y-6">
-            <div className="flex justify-center opacity-40">
-              <div className="w-12 h-12 border border-brand-white rounded-full flex items-center justify-center">
-                <span className="w-1.5 h-1.5 bg-brand-white rounded-full animate-pulse"></span>
+            <div className="max-w-[680px]">
+              <h1 className="font-serif text-[36px] md:text-[68px] leading-[1.15] mb-[24px]">
+                Made slowly.
+              </h1>
+              <p className="font-sans text-[16px] md:text-[18px] leading-[1.6] mb-[32px] opacity-85">
+                In devotion to what is simple and true.
+              </p>
+              <div className="flex md:block">
+                <Link
+                  href="/oil"
+                  className="inline-block bg-brand-teal text-brand-cream py-[14px] px-[20px] md:px-[28px] rounded-[5px] text-[14px] uppercase tracking-[0.16em] hover:opacity-90 transition-opacity font-sans w-[80%] md:w-auto text-center"
+                >
+                  Discover The Oil
+                </Link>
               </div>
             </div>
-            <h4 className="text-3xl uppercase tracking-tighter">Pure Origin</h4>
-            <p className="text-sm opacity-60 leading-relaxed font-light italic">
-              Straight from the heart of independent Kashmir.
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══ 2. MANIFESTO / INTEGRITY STATEMENT ═══
+          Centered · max-w 640px · py 160–180px desktop, 80px mobile
+          No images · No buttons · Thin divider below */}
+      <section className="py-[80px] md:py-[160px]">
+        <div className="max-w-[1200px] mx-auto px-[20px] md:px-[80px]">
+          <div className="max-w-[640px] mx-auto text-center">
+            <p className="font-serif text-[22px] md:text-[32px] leading-[1.45]">
+              Cold-pressed almond oil.
+              <br />
+              Made slowly.
+              <br />
+              In small batches.
+              <br />
+              With nothing added
+              <br />
+              and nothing taken away.
             </p>
+          </div>
+          <div className="max-w-[640px] mx-auto mt-[48px] border-b border-brand-teal/12" />
+        </div>
+      </section>
+
+      {/* ═══ 3. THE OIL TEASER ═══
+          Centered image (480–520px desktop, 80% mobile)
+          48px image→text · 32px text→button
+          No price · No variant selector · Single bottle */}
+      <section className="py-[80px] md:py-[120px]">
+        <div className="max-w-[1200px] mx-auto px-[20px] md:px-[80px]">
+          <div className="flex flex-col items-center">
+            <div className="w-[80%] max-w-[520px] aspect-4/5 bg-brand-teal/4 mb-[48px] overflow-hidden">
+              <img
+                src="/oil-100ml.png"
+                alt="Kasar Devi Almond Oil — 100 ml"
+                className="w-full h-full object-cover mix-blend-multiply"
+              />
+            </div>
+            <h2 className="font-serif text-[24px] md:text-[40px] leading-[1.2] mb-[8px] text-center">
+              Kasar Devi Almond Oil
+            </h2>
+            <p className="font-sans text-[16px] md:text-[18px] leading-[1.6] mb-[32px] opacity-75 text-center">
+              Four sizes. One integrity.
+            </p>
+            <Link
+              href="/oil"
+              className="font-sans text-[14px] text-brand-teal border-b border-transparent hover:border-brand-teal pb-[2px] transition-all"
+            >
+              View The Oil →
+            </Link>
           </div>
         </div>
       </section>
-    </main>
+
+      {/* ═══ 4. THE METHOD (4-STEP TEASER) ═══
+          Desktop: 4 equal columns, 24px gutter
+          Mobile: single column, 48–64px spacing
+          Each: number (Inter, small, low opacity) + title (serif) + factual line (sans)
+          CTA: text link */}
+      <section className="py-[80px] md:py-[120px]">
+        <div className="max-w-[1200px] mx-auto px-[20px] md:px-[80px]">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-[48px] md:gap-[24px]">
+            {[
+              {
+                num: "01",
+                title: "Sourced from Kashmir",
+                line: "Wild and cultivated almonds from the Kashmir valley.",
+              },
+              {
+                num: "02",
+                title: "Cold-pressed in small batches",
+                line: "Extracted at low temperature using stainless steel processors.",
+              },
+              {
+                num: "03",
+                title: "Naturally settled & filtered",
+                line: "Settled by gravity and passed through muslin cloth.",
+              },
+              {
+                num: "04",
+                title: "Bottled with care",
+                line: "Sealed to preserve purity. Nothing added.",
+              },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="border-t border-brand-teal/12 pt-[24px]"
+              >
+                <span className="block font-sans text-[12px] tracking-[0.18em] uppercase opacity-40 mb-[12px]">
+                  {step.num}
+                </span>
+                <h3 className="font-serif text-[20px] md:text-[22px] leading-[1.3] mb-[8px]">
+                  {step.title}
+                </h3>
+                <p className="font-sans text-[14px] leading-[1.6] opacity-65">
+                  {step.line}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-[48px]">
+            <Link
+              href="/method"
+              className="font-sans text-[14px] text-brand-teal border-b border-transparent hover:border-brand-teal pb-[2px] transition-all"
+            >
+              Explore The Method →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 5. JOURNAL INVITATION ═══
+          Single sentence + minimal CTA
+          Subtle divider above */}
+      <section className="py-[80px] md:py-[120px]">
+        <div className="max-w-[1200px] mx-auto px-[20px] md:px-[80px]">
+          <div className="border-t border-brand-teal/12 mb-[48px]" />
+          <div className="max-w-[760px]">
+            <p className="font-sans text-[16px] md:text-[18px] leading-[1.6] mb-[32px] opacity-85">
+              Notes on purity, ritual, Kashmir, and the quiet art of making.
+            </p>
+            <Link
+              href="/journal"
+              className="font-sans text-[14px] text-brand-teal border-b border-transparent hover:border-brand-teal pb-[2px] transition-all"
+            >
+              Enter The Journal →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 6. QUIET CLOSING CTA ═══
+          Centered · One short serif line + one CTA
+          No urgency · No discounts · No newsletter */}
+      <section className="py-[96px] md:py-[120px]">
+        <div className="max-w-[1200px] mx-auto px-[20px] md:px-[80px]">
+          <div className="max-w-[640px] mx-auto text-center">
+            <p className="font-serif text-[24px] md:text-[36px] leading-[1.35] mb-[32px]">
+              If it resonates,
+              <br />
+              welcome.
+            </p>
+            <Link
+              href="/oil"
+              className="inline-block bg-brand-teal text-brand-cream py-[14px] px-[20px] md:px-[28px] rounded-[5px] text-[14px] uppercase tracking-[0.16em] hover:opacity-90 transition-opacity font-sans"
+            >
+              Shop The Oil
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
