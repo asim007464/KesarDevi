@@ -4,10 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
 const variants = [
-  { id: "30ml", size: "30 ml", price: 350, image: "/oil-30ml.png" },
-  { id: "100ml", size: "100 ml", price: 800, image: "/oil-100ml.png" },
-  { id: "200ml", size: "200 ml", price: 1500, image: "/oil-200ml.png" },
-  { id: "400ml", size: "400 ml", price: 2800, image: "/oil-400ml.png" },
+  { id: "30ml", size: "30 ml", price: 350, image: "/oil-30ml.svg" },
+  { id: "100ml", size: "100 ml", price: 800, image: "/oil-100ml.svg" },
+  { id: "200ml", size: "200 ml", price: 1500, image: "/oil-200ml.svg" },
+  { id: "400ml", size: "400 ml", price: 2800, image: "/oil-400ml.svg" },
 ];
 
 export default function OilPurchaseBlock() {

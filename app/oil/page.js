@@ -1,5 +1,6 @@
 import OilPurchaseBlock from "@/components/OilPurchaseBlock";
 import OilIntegrityBlock from "@/components/OilIntegrityBlock";
+import OilFAQBlock from "@/components/OilFAQBlock";
 import OilClosingBlock from "@/components/OilClosingBlock";
 
 export const metadata = {
@@ -13,6 +14,7 @@ export default function OilPage() {
     <div className="bg-brand-cream min-h-screen pt-[64px] md:pt-[80px]">
       <OilPurchaseBlock />
       <OilIntegrityBlock />
+      <OilFAQBlock />
       <OilClosingBlock />
     </div>
   );

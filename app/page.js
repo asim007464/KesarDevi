@@ -69,7 +69,7 @@ export default function HomePage() {
           <div className="flex flex-col items-center">
             <div className="w-[80%] max-w-[520px] aspect-4/5 bg-brand-teal/4 mb-[48px] overflow-hidden">
               <img
-                src="/oil-100ml.png"
+                src="/oil-100ml.svg"
                 alt="Kasar Devi Almond Oil — 100 ml"
                 className="w-full h-full object-cover mix-blend-multiply"
               />

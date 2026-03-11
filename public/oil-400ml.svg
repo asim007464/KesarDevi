@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 325" fill="none">
+  <rect width="260" height="325" fill="#f9f9c2"/>
+  <path d="M95 40h70v20c0 55-35 100-35 100s-35-45-35-100V40z" fill="#116e67" opacity="0.15"/>
+  <path d="M100 45h60v15c0 45-30 85-30 85s-30-40-30-85V45z" fill="#116e67" opacity="0.25"/>
+  <rect x="105" y="145" width="50" height="165" rx="4" fill="#116e67" opacity="0.2"/>
+  <rect x="110" y="150" width="40" height="155" rx="2" fill="#116e67" opacity="0.3"/>
+  <text x="130" y="235" font-family="serif" font-size="14" fill="#116e67" opacity="0.5" text-anchor="middle">400 ml</text>
+  <text x="130" y="290" font-family="serif" font-size="11" fill="#116e67" opacity="0.4" text-anchor="middle">Kasar Devi</text>
+</svg>
